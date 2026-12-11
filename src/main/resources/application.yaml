@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: demo-app-spring
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+  tomcat:
+    basedir: /app/tmp/tomcat
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include:
+          - health
+          - info
+          - prometheus
+          - metrics
+          - env
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+
+app:
+  version: 0.2.0
